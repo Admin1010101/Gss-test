@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General English Test</title>
+<style>
+  :root{
+    --ink:#1c2431;
+    --ink-soft:#3c4658;
+    --paper:#fbfaf7;
+    --line:#dcd8cd;
+    --accent:#2f6f6b;
+    --accent-dark:#204d4a;
+    --accent-soft:#eef4f3;
+    --wrong:#a34b3f;
+    --gold:#b8862f;
+    --radius:12px;
+    font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,0.05), transparent 42%),
+      radial-gradient(circle at 85% 90%, rgba(255,255,255,0.04), transparent 42%),
+      var(--ink);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:32px 16px 64px;
+  }
+  .sheet{
+    width:100%;
+    max-width:680px;
+    background:var(--paper);
+    border-radius:var(--radius);
+    box-shadow:0 30px 70px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.05);
+    overflow:hidden;
+    animation:riseIn .5s ease both;
+  }
+  @keyframes riseIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  header.masthead{
+    padding:28px 36px 22px;
+    border-bottom:2px solid var(--ink);
+    position:relative;
+    background:linear-gradient(180deg, rgba(184,134,47,0.06), transparent 70%);
+  }
+  header.masthead::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-2px; height:2px;
+    background:linear-gradient(90deg, var(--accent), var(--gold));
+  }
+  .kicker{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent-dark);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  h1{ margin:0; font-size:30px; font-weight:600; letter-spacing:-0.01em; }
+  .sub{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size:13.5px; color:var(--ink-soft); margin-top:6px;
+  }
+  main{ padding:32px 36px 36px; }
+
+  /* ---- Intake screen ---- */
+  .field{ margin-bottom:20px; }
+  label{
+    display:block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:6px;
+  }
+  input[type=text]{
+    width:100%; padding:12px 14px; font-size:16px; font-family:inherit;
+    border:1.5px solid var(--line); border-radius:8px; background:#fff; color:var(--ink);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input[type=text]:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(47,111,107,0.15); }
+
+  button{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight:600; font-size:14.5px; letter-spacing:.01em;
+    border:none; border-radius:8px; padding:13px 26px; cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  button:active{ transform:translateY(1px); }
+  .btn-primary{ background:var(--accent); color:#fff; box-shadow:0 6px 16px -6px rgba(47,111,107,0.55); }
+  .btn-primary:hover{ background:var(--accent-dark); }
+  .btn-primary:disabled{ background:#b9c4c2; box-shadow:none; cursor:not-allowed; }
+  .btn-ghost{ background:transparent; color:var(--ink-soft); border:1.5px solid var(--line); }
+  .btn-ghost:hover{ border-color:var(--ink-soft); }
+  .btn-text{ background:none; border:none; color:var(--ink-soft); text-decoration:underline; padding:6px 4px; font-size:12.5px; }
+
+  /* ---- Progress ---- */
+  .progress-row{
+    display:flex; align-items:center; gap:12px; margin-bottom:22px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .progress-track{ flex:1; height:6px; background:var(--line); border-radius:99px; overflow:hidden; }
+  .progress-fill{
+    height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg, var(--accent), var(--gold));
+    transition:width .3s ease;
+  }
+  .progress-label{ font-size:12px; color:var(--ink-soft); white-space:nowrap; }
+
+  /* ---- Question ---- */
+  .q-card{ animation:fadeSlide .28s ease both; }
+  @keyframes fadeSlide{ from{opacity:0; transform:translateX(6px);} to{opacity:1; transform:translateX(0);} }
+  .q-number{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold); font-weight:700; margin-bottom:8px;
+  }
+  .q-text{ font-size:19px; line-height:1.45; margin-bottom:20px; }
+  .options{ display:flex; flex-direction:column; gap:10px; margin-bottom:22px; }
+  .option{
+    display:flex; align-items:center; gap:12px;
+    padding:13px 16px; border:1.5px solid var(--line); border-radius:9px; background:#fff;
+    cursor:pointer; font-size:15.5px;
+    transition:border-color .12s ease, background .12s ease, transform .1s ease;
+  }
+  .option:hover{ border-color:var(--accent); transform:translateX(2px); }
+  .option.selected{ border-color:var(--accent); background:var(--accent-soft); }
+  .option input{ accent-color:var(--accent); width:16px; height:16px; flex-shrink:0; }
+  .nav-row{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .nav-side{ display:flex; align-items:center; gap:14px; }
+
+  /* ---- Result ---- */
+  .score-hero{ text-align:center; padding:12px 0 8px; }
+  .score-num{ font-size:56px; font-weight:700; color:var(--accent-dark); line-height:1; }
+  .score-caption{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink-soft); margin-top:8px; font-size:14px; }
+  .save-status{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:14px;
+  }
+  .save-status.ok{ color:var(--accent-dark); }
+  .save-status.err{ color:var(--wrong); }
+  .hidden{ display:none !important; }
+  .banner{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:13px; background:#fbeceb; color:var(--wrong); border:1px solid #f0d2cf;
+    border-radius:8px; padding:12px 14px; margin-bottom:18px; text-align:center;
+  }
+  footer{
+    text-align:center; padding:14px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:11px; color:#8a9096;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="kicker">Internal Assessment</div>
+    <h1 id="pageTitle">General English Test</h1>
+    <div class="sub" id="pageSub">25 questions · multiple choice</div>
+  </header>
+  <main>
+
+    <!-- SCREEN 1: intake -->
+    <section id="screen-intake">
+      <div id="intakeBanner"></div>
+      <div class="field">
+        <label for="empName">Full name</label>
+        <input type="text" id="empName" placeholder="e.g. Priya Sharma" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="empId">Employee ID</label>
+        <input type="text" id="empId" placeholder="e.g. EMP0421" autocomplete="off">
+      </div>
+      <button class="btn-primary" id="startBtn" style="width:100%;">Start test</button>
+    </section>
+
+    <!-- SCREEN 2: quiz -->
+    <section id="screen-quiz" class="hidden">
+      <div class="progress-row">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">1 / 25</div>
+      </div>
+      <div class="q-card" id="qCard">
+        <div class="q-number" id="qNumber">Question 1</div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="qOptions"></div>
+      </div>
+      <div class="nav-row">
+        <div class="nav-side">
+          <button class="btn-ghost" id="prevBtn">Back</button>
+          <button class="btn-text hidden" id="submitEarlyBtn">Submit now</button>
+        </div>
+        <button class="btn-primary" id="nextBtn" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: result -->
+    <section id="screen-result" class="hidden">
+      <div class="score-hero">
+        <div class="score-num" id="scoreNum">0/25</div>
+        <div class="score-caption" id="scoreCaption">Great effort!</div>
+        <div class="save-status" id="saveStatus">Saving your result…</div>
+      </div>
+    </section>
+
+  </main>
+  <footer>Answers are recorded with your name and employee ID.</footer>
+</div>
+
+<script>
+/* ======================= CONFIG ======================= */
+// Paste the Google Apps Script Web App URL here after deploying (see README).
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOfGrHUxvFMg2Z8zA9BnrW2P5VqZppWyn2-k6RYCW_z4L0jvKIfdR7gTJ0_zP_Nx-b/exec";
+// Minimum number of questions a person must answer before "Submit now" appears.
+const MIN_QUESTIONS_TO_SUBMIT = 5;
+/* ======================================================= */
+
+const MASTER_QUESTIONS = [
+  { q: "Can I park here?", options: ["Sorry, I did that.", "I hope it was right.", "Only for half an hour."], answer: 2 },
+  { q: "What colour will you paint the children's bedroom?", options: ["It's the same place.", "It wasn't very difficult.", "We can't decide."], answer: 2 },
+  { q: "I can't understand this email.", options: ["How much did you pay?", "Not at all.", "Would you like some help?"], answer: 2 },
+  { q: "I'd like two tickets for tomorrow night.", options: ["Don't you know?", "Afternoon and evening.", "I'll just check for you."], answer: 2 },
+  { q: "Shall we go to the gym now?", options: ["I suppose you can.", "It's very good.", "I'm too tired."], answer: 2 },
+  { q: "His eyes were ______ bad that he couldn't read the number plate of the car in front.", options: ["such", "too", "so", "very"], answer: 2 },
+  { q: "The company needs to decide ______ and for all what its position is on this point.", options: ["here", "once", "first", "finally"], answer: 1 },
+  { q: "Don't put your cup on the ______ of the table – someone will knock it off.", options: ["outside", "edge", "boundary", "border"], answer: 1 },
+  { q: "I'm sorry - I didn't ______ to disturb you.", options: ["hope", "think", "mean", "suppose"], answer: 2 },
+  { q: "The singer ended the concert ______ her most popular song.", options: ["by", "with", "in", "as"], answer: 1 },
+  { q: "Would you mind ______ these plates a wipe before putting them in the cupboard?", options: ["making", "doing", "getting", "giving"], answer: 3 },
+  { q: "I was looking forward ______ at the new restaurant, but it was closed.", options: ["to eat", "to have eaten", "to eating", "eating"], answer: 2 },
+  { q: "______ tired Melissa is when she gets home from work, she always makes time to say goodnight to the children.", options: ["Whatever", "No matter how", "However much", "Although"], answer: 1 },
+  { q: "It was only ten days ago ______ she started her new job.", options: ["then", "since", "after", "that"], answer: 3 },
+  { q: "The shop didn't have the shoes I wanted, but they've ______ a pair specially for me.", options: ["booked", "ordered", "commanded", "asked"], answer: 1 },
+  { q: "Have you got time to discuss your work now or are you ______ to leave?", options: ["thinking", "round", "planned", "about"], answer: 3 },
+  { q: "She came to live here ______ a month ago.", options: ["quite", "beyond", "already", "almost"], answer: 3 },
+  { q: "Once the plane is in the air, you can ______ your seat belts if you wish.", options: ["undress", "unfasten", "unlock", "untie"], answer: 1 },
+  { q: "I left my last job because I had no ______ to travel.", options: ["place", "position", "opportunity", "possibility"], answer: 2 },
+  { q: "It wasn't a bad crash and ______ damage was done to my car.", options: ["little", "small", "light", "mere"], answer: 0 },
+  { q: "I'd rather you ______ to her why we can't go.", options: ["would explain", "explained", "to explain", "will explain"], answer: 1 },
+  { q: "Before making a decision, the leader considered all ______ of the argument.", options: ["sides", "features", "perspectives", "shades"], answer: 0 },
+  { q: "This new printer is recommended as being ______ reliable.", options: ["greatly", "highly", "strongly", "readily"], answer: 1 },
+  { q: "When I realised I had dropped my gloves, I decided to ______ my steps.", options: ["retrace", "regress", "resume", "return"], answer: 0 },
+  { q: "Anne's house is somewhere in the ______ of the railway station.", options: ["region", "quarter", "vicinity", "district"], answer: 2 },
+];
+
+/* ---------- helpers ---------- */
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Build a fresh, shuffled copy of the question bank: question order shuffled,
+// AND each question's own option order shuffled (with the answer index remapped).
+function buildShuffledQuestions(){
+  const questionOrder = shuffle(MASTER_QUESTIONS);
+  return questionOrder.map(item => {
+    const optionOrder = shuffle(item.options.map((opt, idx) => ({ opt, idx })));
+    const newOptions = optionOrder.map(o => o.opt);
+    const newAnswer = optionOrder.findIndex(o => o.idx === item.answer);
+    return { q: item.q, options: newOptions, answer: newAnswer };
+  });
+}
+
+let QUESTIONS = [];
+let current = 0;
+let selections = [];
+let empName = "", empId = "";
+
+const screenIntake = document.getElementById('screen-intake');
+const screenQuiz = document.getElementById('screen-quiz');
+const screenResult = document.getElementById('screen-result');
+const startBtn = document.getElementById('startBtn');
+const intakeBanner = document.getElementById('intakeBanner');
+
+startBtn.addEventListener('click', () => {
+  empName = document.getElementById('empName').value.trim();
+  empId = document.getElementById('empId').value.trim();
+  intakeBanner.innerHTML = "";
+  if (!empName || !empId) {
+    alert("Please enter both your name and employee ID.");
+    return;
+  }
+
+  startBtn.disabled = true;
+  startBtn.textContent = "Checking employee ID…";
+
+  checkEmpIdExists(empId, (exists) => {
+    startBtn.disabled = false;
+    startBtn.textContent = "Start test";
+    if (exists) {
+      intakeBanner.innerHTML = '<div class="banner">This employee ID has already submitted the test. Each ID may only be used once.</div>';
+      return;
+    }
+    beginQuiz();
+  });
+});
+
+function beginQuiz(){
+  QUESTIONS = buildShuffledQuestions();
+  selections = new Array(QUESTIONS.length).fill(null);
+  current = 0;
+  screenIntake.classList.add('hidden');
+  screenQuiz.classList.remove('hidden');
+  renderQuestion();
+}
+
+// JSONP check — avoids CORS issues with reading a GET response from Apps Script.
+function checkEmpIdExists(empIdToCheck, cb){
+  if (!SCRIPT_URL || SCRIPT_URL.indexOf("PASTE_YOUR") === 0) {
+    // Not connected yet — skip the duplicate check so testing/dev still works.
+    cb(false);
+    return;
+  }
+  const callbackName = 'jsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+  const script = document.createElement('script');
+  let settled = false;
+
+  const cleanup = () => {
+    delete window[callbackName];
+    if (script.parentNode) script.parentNode.removeChild(script);
+  };
+
+  window[callbackName] = (data) => {
+    settled = true;
+    cleanup();
+    cb(!!(data && data.exists));
+  };
+
+  script.onerror = () => {
+    if (!settled) { cleanup(); cb(false); } // fail open — don't block submission on a network hiccup
+  };
+
+  script.src = `${SCRIPT_URL}?callback=${callbackName}&empId=${encodeURIComponent(empIdToCheck)}`;
+  document.body.appendChild(script);
+
+  // Safety timeout in case the callback never fires.
+  setTimeout(() => { if (!settled) { settled = true; cleanup(); cb(false); } }, 6000);
+}
+
+function renderQuestion(){
+  const item = QUESTIONS[current];
+  document.getElementById('qNumber').textContent = `Question ${current+1}`;
+  document.getElementById('qText').textContent = item.q;
+  document.getElementById('progressLabel').textContent = `${current+1} / ${QUESTIONS.length}`;
+  document.getElementById('progressFill').style.width = `${((current)/QUESTIONS.length)*100}%`;
+
+  const qCard = document.getElementById('qCard');
+  qCard.style.animation = 'none';
+  void qCard.offsetWidth;
+  qCard.style.animation = '';
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML = "";
+  item.options.forEach((opt, i) => {
+    const label = document.createElement('label');
+    label.className = 'option' + (selections[current] === i ? ' selected' : '');
+    label.innerHTML = `<input type="radio" name="opt" ${selections[current]===i?'checked':''}> <span>${opt}</span>`;
+    label.addEventListener('click', () => {
+      selections[current] = i;
+      renderQuestion();
+    });
+    optsWrap.appendChild(label);
+  });
+
+  document.getElementById('prevBtn').style.visibility = current === 0 ? 'hidden' : 'visible';
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = selections[current] === null;
+  nextBtn.textContent = current === QUESTIONS.length - 1 ? 'Submit test' : 'Next';
+
+  const answeredCount = selections.filter(s => s !== null).length;
+  const submitEarlyBtn = document.getElementById('submitEarlyBtn');
+  if (answeredCount >= MIN_QUESTIONS_TO_SUBMIT && current < QUESTIONS.length - 1) {
+    submitEarlyBtn.classList.remove('hidden');
+  } else {
+    submitEarlyBtn.classList.add('hidden');
+  }
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (current > 0) { current--; renderQuestion(); }
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (selections[current] === null) return;
+  if (current < QUESTIONS.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    finishTest();
+  }
+});
+
+document.getElementById('submitEarlyBtn').addEventListener('click', () => {
+  const answeredCount = selections.filter(s => s !== null).length;
+  if (answeredCount < MIN_QUESTIONS_TO_SUBMIT) return;
+  if (confirm(`You've answered ${answeredCount} of ${QUESTIONS.length} questions. Submit now?`)) {
+    finishTest();
+  }
+});
+
+function finishTest(){
+  screenQuiz.classList.add('hidden');
+  screenResult.classList.remove('hidden');
+
+  let score = 0;
+  QUESTIONS.forEach((item, i) => {
+    if (selections[i] === item.answer) score++;
+  });
+
+  document.getElementById('scoreNum').textContent = `${score}/${QUESTIONS.length}`;
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  const caption = document.getElementById('scoreCaption');
+  caption.textContent = pct >= 80 ? "Excellent work!" : pct >= 60 ? "Good effort." : "Keep practicing.";
+
+  submitResult(score);
+}
+
+function submitResult(score){
+  const statusEl = document.getElementById('saveStatus');
+  if (!SCRIPT_URL || SCRIPT_URL.indexOf("PASTE_YOUR") === 0) {
+    statusEl.textContent = "Result not saved — app not yet connected to Google Sheets.";
+    statusEl.classList.add('err');
+    return;
+  }
+  const payload = {
+    name: empName,
+    empId: empId,
+    score: score,
+    total: QUESTIONS.length,
+    percent: Math.round((score / QUESTIONS.length) * 100),
+    timestamp: new Date().toISOString()
+  };
+  statusEl.textContent = "Saving your result…";
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors", // Apps Script web apps don't return CORS headers to fetch()
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    // With no-cors we can't read the response, so we optimistically confirm.
+    statusEl.textContent = "Result saved.";
+    statusEl.classList.add('ok');
+  }).catch(() => {
+    statusEl.textContent = "Could not save result — check your connection and try again.";
+    statusEl.classList.add('err');
+  });
+}
+</script>
+</body>
+</html>
